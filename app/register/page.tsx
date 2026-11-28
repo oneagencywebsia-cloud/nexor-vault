@@ -13,6 +13,7 @@ import {
 } from '@/lib/crypto';
 import { useVaultStore } from '@/lib/store';
 import { AuthCard, ghostButtonClass, inputClass, primaryButtonClass } from '@/components/AuthCard';
+import { PasswordInput } from '@/components/PasswordInput';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -81,21 +82,19 @@ export default function RegisterPage() {
           onChange={(e) => setEmail(e.target.value)}
           className={inputClass}
         />
-        <input
-          type="password"
+        <PasswordInput
           required
+          autoComplete="new-password"
           placeholder="Master password (mín. 12 caracteres)"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
         />
-        <input
-          type="password"
+        <PasswordInput
           required
+          autoComplete="new-password"
           placeholder="Confirma el master password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          className={inputClass}
         />
 
         {error && <p className="text-[13px] text-danger">{error}</p>}

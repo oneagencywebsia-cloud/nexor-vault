@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;
   --purple: #6c5ce7;
   --purple-deep: #4c3fc4;
   --text: #14161f;
@@ -11,6 +12,13 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* Siempre con los colores de marca, también con colores forzados por el navegador. */
+*,
+::before,
+::after {
+  forced-color-adjust: none;
 }
 
 html,
@@ -114,6 +122,23 @@ input[type='search'] {
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
+}
+/* Contraseña con el botón del ojo */
+.pw {
+  position: relative;
+}
+.pw input {
+  padding-right: 42px;
+}
+.pw input::-ms-reveal,
+.pw input::-ms-clear {
+  display: none;
+}
+.pw .eye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 input:focus {
   border-color: var(--purple);

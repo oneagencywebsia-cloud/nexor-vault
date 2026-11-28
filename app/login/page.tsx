@@ -7,6 +7,7 @@ import { deriveAuthKey, deriveMasterKey, deriveVaultKey, hashAuthKey } from '@/l
 import { useVaultStore } from '@/lib/store';
 import { safeNext } from '@/lib/safe-next';
 import { AuthCard, ghostButtonClass, inputClass, primaryButtonClass } from '@/components/AuthCard';
+import { PasswordInput } from '@/components/PasswordInput';
 
 // Tras autenticarse vuelve a donde iba (p. ej. /open al compartir una web a Nexor).
 function afterAuthPath(): string {
@@ -123,13 +124,12 @@ export default function LoginPage() {
           onChange={(e) => setEmail(e.target.value)}
           className={inputClass}
         />
-        <input
-          type="password"
+        <PasswordInput
           required
+          autoComplete="current-password"
           placeholder="Master password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
         />
 
         {error && <p className="text-[13px] text-danger">{error}</p>}

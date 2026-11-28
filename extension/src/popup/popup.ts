@@ -53,12 +53,31 @@ function toast(message: string, bad = false): void {
 
 const ICONS = {
   lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.8M6.6 6.6A17.4 17.4 0 0 0 2 12s3.5 7 10 7a10.7 10.7 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>',
 };
 
 function icon(name: keyof typeof ICONS): HTMLElement {
   const span = document.createElement('span');
   span.innerHTML = ICONS[name]; // SVG estático propio, sin datos de usuario
   return span;
+}
+
+// Contraseña con el botón del ojo para comprobar lo escrito; al enviar vuelve a ocultarse.
+function withEye(input: HTMLInputElement): { box: HTMLElement; hide: () => void } {
+  input.spellcheck = false;
+  input.setAttribute('autocapitalize', 'none');
+  const button = h('button', { class: 'icon-btn eye', type: 'button' });
+  const set = (visible: boolean) => {
+    input.type = visible ? 'text' : 'password';
+    const label = visible ? 'Ocultar contraseña' : 'Mostrar contraseña';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.replaceChildren(icon(visible ? 'eyeOff' : 'eye'));
+  };
+  button.addEventListener('click', () => set(input.type === 'password'));
+  set(false);
+  return { box: h('div', { class: 'pw' }, input, button), hide: () => set(false) };
 }
 
 function header(status?: Status): HTMLElement {
@@ -105,6 +124,7 @@ function loginView(status: Status): HTMLElement {
   const email = h('input', { type: 'email', required: true, autocomplete: 'username', placeholder: 'tu@email.com', value: status.email ?? '' });
   const password = h('input', { type: 'password', required: true, autocomplete: 'current-password', placeholder: 'Master password' });
   const server = h('input', { type: 'url', value: status.serverUrl || DEFAULT_SERVER, placeholder: DEFAULT_SERVER });
+  const eye = withEye(Object.assign(password, { id: 'pw' }));
   const error = h('p', { class: 'error', hidden: true });
   const submit = h('button', { class: 'btn', type: 'submit' }, 'Iniciar sesión');
   // Solo las compilaciones para instalaciones propias (--custom-server) permiten otro servidor.
@@ -115,6 +135,7 @@ function loginView(status: Status): HTMLElement {
     {
       onsubmit: async (e: Event) => {
         e.preventDefault();
+        eye.hide();
         error.hidden = true;
         submit.disabled = true;
         submit.textContent = 'Iniciando sesión…';
@@ -139,7 +160,7 @@ function loginView(status: Status): HTMLElement {
     h('label', { for: 'email' }, 'Email'),
     Object.assign(email, { id: 'email' }),
     h('label', { for: 'pw' }, 'Master password'),
-    Object.assign(password, { id: 'pw' }),
+    eye.box,
     canCustomServer ? h('details', {}, h('summary', {}, 'Servidor (avanzado)'), server) : null,
     error,
     submit,
@@ -160,12 +181,14 @@ function lockedView(status: Status): HTMLElement {
   const password = h('input', { type: 'password', required: true, autocomplete: 'current-password', placeholder: 'Master password' });
   const error = h('p', { class: 'error', hidden: true });
   const submit = h('button', { class: 'btn', type: 'submit' }, 'Desbloquear');
+  const eye = withEye(Object.assign(password, { id: 'pw' }));
 
   const form = h(
     'form',
     {
       onsubmit: async (e: Event) => {
         e.preventDefault();
+        eye.hide();
         error.hidden = true;
         submit.disabled = true;
         submit.textContent = 'Desbloqueando…';
@@ -182,7 +205,7 @@ function lockedView(status: Status): HTMLElement {
       },
     },
     h('label', { for: 'pw' }, 'Master password'),
-    Object.assign(password, { id: 'pw' }),
+    eye.box,
     error,
     submit,
   );

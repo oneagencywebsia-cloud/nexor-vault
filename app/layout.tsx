@@ -38,6 +38,8 @@ export const metadata: Metadata = {
   // añadir a pantalla de inicio.
   other: {
     "apple-mobile-web-app-capable": "yes",
+    // La extensión Dark Reader respeta esta marca y deja la web con sus colores.
+    "darkreader-lock": "true",
   },
   icons: {
     icon: [{ url: "/favicon-32.png", sizes: "32x32", type: "image/png" }],
@@ -47,6 +49,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  colorScheme: "only light",
   viewportFit: "cover",
   width: "device-width",
   initialScale: 1,

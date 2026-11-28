@@ -70,6 +70,24 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Nexor es siempre claro con sus colores de marca: se pide a los navegadores que no
+   lo oscurezcan (modo oscuro automático) ni sustituyan los colores (alto contraste). */
+:root {
+  color-scheme: only light;
+}
+*,
+::before,
+::after,
+::backdrop {
+  forced-color-adjust: none;
+}
+
+/* Edge añade su propio ojo en las contraseñas; ya tenemos el nuestro. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
 html {
   background: var(--nexor-void);
   scroll-behavior: smooth;

@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { deriveAuthKey, deriveMasterKey, deriveVaultKey, hashAuthKey } from '@/lib/crypto';
 import { useVaultStore } from '@/lib/store';
 import { safeNext } from '@/lib/safe-next';
-import { AuthCard, inputClass, primaryButtonClass } from '@/components/AuthCard';
+import { AuthCard, primaryButtonClass } from '@/components/AuthCard';
+import { PasswordInput } from '@/components/PasswordInput';
 import { BioError, getWebBio, unlockWebBio, webBioSupported } from '@/lib/biometric-web';
 import { Fingerprint, Lock } from 'lucide-react';
 
@@ -111,14 +112,13 @@ export default function UnlockPage() {
         </>
       )}
       <form onSubmit={onSubmit} className="space-y-3">
-        <input
-          type="password"
+        <PasswordInput
           required
           autoFocus
+          autoComplete="current-password"
           placeholder="Master password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
         />
         {error && <p className="text-[13px] text-danger">{error}</p>}
         <button type="submit" disabled={busy} className={primaryButtonClass}>
