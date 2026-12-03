@@ -463,18 +463,22 @@ export default function TeamDetailPage() {
               return (
                 <div
                   key={f.id}
-                  className="group relative flex flex-col items-center gap-1.5 rounded-2xl border border-line bg-surface/70 px-2 py-3.5 active:scale-95"
+                  className="group relative flex min-w-0 rounded-2xl border border-line bg-surface/70 transition-colors hover:border-purple/50 active:scale-95"
                 >
                   {canWrite && (
                     <button
                       onClick={() => setActionFolderId(f.id)}
                       aria-label="Opciones de carpeta"
-                      className="absolute right-1 top-1 grid h-6 w-6 place-items-center rounded-full text-dim"
+                      className="absolute right-1 top-1 z-10 grid h-7 w-7 place-items-center rounded-full text-dim hover:bg-surface-2"
                     >
                       <MoreHorizontal size={14} />
                     </button>
                   )}
-                  <button onClick={() => setActiveFolderId(f.id)} className="flex flex-col items-center gap-1.5">
+                  {/* el botón ocupa toda la tarjeta: se entra tocando en cualquier punto */}
+                  <button
+                    onClick={() => setActiveFolderId(f.id)}
+                    className="flex w-full min-w-0 cursor-pointer flex-col items-center gap-1.5 rounded-2xl px-2 py-3.5"
+                  >
                     <div className="grid h-11 w-11 place-items-center rounded-2xl" style={{ background: `${tone}26`, color: tone }}>
                       <BrandGlyph
                         brand={brand}
