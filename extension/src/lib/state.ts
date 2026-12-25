@@ -40,6 +40,9 @@ export async function getSession(): Promise<SessionState> {
 }
 
 export async function setSession(patch: Partial<SessionState>): Promise<void> {
+  // chrome.storage ignora los valores undefined al guardar: para borrar una clave hay que quitarla.
+  const empty = Object.keys(patch).filter((k) => patch[k as keyof SessionState] === undefined);
+  if (empty.length) await chrome.storage.session.remove(empty);
   await chrome.storage.session.set(patch);
 }
 

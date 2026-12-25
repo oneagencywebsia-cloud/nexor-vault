@@ -147,10 +147,17 @@ async function unlockTotp(code: string): Promise<void> {
   const s = await getSession();
   if (!s.pending) throw new Error('La sesión de verificación ha caducado. Vuelve a empezar.');
   const { pending } = s;
-  const data = await api<{ token?: string }>(pending.serverUrl, '/api/auth/totp/verify-login', {
-    method: 'POST',
-    body: { pendingToken: pending.pendingToken, code: code.trim(), client: 'extension' },
-  });
+  let data: { token?: string };
+  try {
+    data = await api<{ token?: string }>(pending.serverUrl, '/api/auth/totp/verify-login', {
+      method: 'POST',
+      body: { pendingToken: pending.pendingToken, code: code.trim(), client: 'extension' },
+    });
+  } catch (err) {
+    // El paso intermedio caduca a los 5 min: se descarta para volver a la pantalla de inicio.
+    if (err instanceof ApiError && /expirada/i.test(err.message)) await setSession({ pending: undefined });
+    throw err;
+  }
   if (!data.token) throw new Error('Respuesta de login inesperada');
   await finishLogin({ email: pending.email, serverUrl: pending.serverUrl, salt: pending.salt, token: data.token }, pending.vaultKey);
 }
