@@ -77,4 +77,4 @@ declare const __DEFAULT_SERVER__: string | undefined;
 export const DEFAULT_SERVER: string =
   typeof __DEFAULT_SERVER__ !== 'undefined' ? __DEFAULT_SERVER__ : 'https://software-nexor.p08ks6.easypanel.host';
 /** Inactividad tras la que la extensión vuelve a bloquearse. */
-export const AUTO_LOCK_MS = 10 * 60 * 1000;
+export const AUTO_LOCK_MS = 8 * 60 * 60 * 1000;

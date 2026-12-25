@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useVaultStore } from '@/lib/store';
 
-const LOCK_AFTER_MS = 5 * 60 * 1000; // 5 min de inactividad
+const LOCK_AFTER_MS = 30 * 60 * 1000; // 30 min de inactividad
 const ACTIVITY_EVENTS = ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'] as const;
 
 export default function AutoLock() {

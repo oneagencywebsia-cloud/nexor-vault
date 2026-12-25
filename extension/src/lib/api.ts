@@ -17,7 +17,9 @@ export async function api<T>(
 ): Promise<T> {
   const headers: Record<string, string> = {};
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
-  if (opts.token) headers.Authorization = `Bearer ${opts.token}`;
+  // Siempre con Authorization, también al iniciar sesión (aún sin token): el filtro CSRF del
+  // servidor (proxy.ts) rechaza con "Origen no permitido" los POST de la extensión que no la llevan.
+  headers.Authorization = `Bearer ${opts.token ?? 'extension'}`;
 
   let res: Response;
   try {

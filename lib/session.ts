@@ -4,7 +4,7 @@ import { cookies } from 'next/headers';
 import type { NextRequest } from 'next/server';
 
 const SESSION_COOKIE = 'kc_session';
-const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12h — solo autentica la API, no da acceso a la vault key
+const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 días — solo autentica la API, no da acceso a la vault key
 // La extensión de navegador guarda su sesión entre reinicios del navegador (la vault key NO: se desbloquea
 // con master password o con huella/Face ID/llave), así que su token dura más para no pedir login completo.
 const EXTENSION_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 días
